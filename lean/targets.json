@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085005-CE67-SuHuMinimumRectangularSize81",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be a probability mass function on a product of an arbitrary finite family of nonempty finite chains. For each coordinate $i$, let $p_i$ be the marginal law, and write $R(p)=\\prod_i |\\operatorname{supp}(p_i)|$. Prove that $R(p)\\ge 81$ whenever $p$ has full negative regression dependence and fails negative association. Prove that there exists a strictly positive law on $\\{0,1,2\\}^4$ that has full negative regression dependence, fails negative association, and attains $R(p)=81$. The law in Table 4.1 provides a witness.",
+          "title": "Su–Hu minimum rectangular size for full negative regression counterexamples",
+          "value": "The least actual marginal-support rectangular product for a full-NRD law that fails NA is 81."
+        },
+        "zh": {
+          "statement": "设 $p$ 是任意有限族非空有限链的乘积上的概率质量函数。记第 $i$ 个坐标的边缘律为 $p_i$，并令 $R(p)=\\prod_i |\\operatorname{supp}(p_i)|$。证明若 $p$ 满足全负回归依赖且违反负关联，则 $R(p)\\ge 81$。再证明 $\\{0,1,2\\}^4$ 上存在严格正的概率律，满足全负回归依赖、违反负关联，并达到 $R(p)=81$。论文表 4.1 给出了一个见证。",
+          "title": "Su–Hu 全负回归依赖反例的最小矩形大小",
+          "value": "满足 FullNRD 但违反 NA 的概率律，其实际边缘支持矩形乘积的最小值为 81。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yuting Su",
+          "Taizhong Hu"
+        ],
+        "locator": "arXiv:2609.23313v1, p. 12, Remark 4.7, arbitrary-coordinate rectangular-size question.",
+        "path": "README.md",
+        "prior_credit": "Su and Hu posed the arbitrary-coordinate question in Remark 4.7 and supplied the strictly positive attainment law in Table 4.1 and Propositions 4.1–4.2. The fixed TrureTuring result proves the lower bound on actual marginal supports, including laws with zero joint masses, and certifies attainment by the authors’ law.",
+        "revision": "6eb482426ecbd2ef009e92b1668d9d8d0fffa498",
+        "sha256": "b2d97f05fcbe3bc2259f9f22cf54b3c82cbf166a11c1b7d801324d76c031fc3a"
+      },
+      "state": "preparing",
+      "target_digest": "10f0bf10551be474c05d6fe38e71077ead79756ea84a64705d33934b6b201e2e"
+    }
+  }
 }
