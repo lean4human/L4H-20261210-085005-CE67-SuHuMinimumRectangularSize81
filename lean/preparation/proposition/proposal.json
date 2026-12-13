@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be a probability mass function on a product of an arbitrary finite family of nonempty finite chains.",
+      "id": "finite-chain-domain",
+      "lean_fragment": "  (∀ (ι : Type*) (C : ι → Type*) [Fintype ι]\n      [∀ i, Fintype (C i)] [∀ i, Nonempty (C i)]\n      [∀ i, LinearOrder (C i)] (p : PMF (∀ i, C i)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each coordinate $i$, let $p_i$ be the marginal law, and write $R(p)=\\prod_i |\\operatorname{supp}(p_i)|$.",
+      "id": "actual-marginal-support",
+      "lean_fragment": "noncomputable def suHu2026RectangularMarginalProduct (p : PMF (∀ i, C i)) : ℕ :=\n  ∏ i, Fintype.card ((p.map (fun x => x i)).support : Set (C i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the coordinatewise order on each coordinate block. Full negative regression dependence means that for every pair of disjoint blocks $I,J$ and every increasing real function $f$ on the $I$-block, the conditional mean of $f(X_I)$ given $X_J=b$ is at most that given $X_J=a$ whenever $a\\le b$ and both conditioning values have positive probability.",
+      "id": "full-negative-regression",
+      "lean_fragment": "def suHu2026RectangularFullNRD (p : PMF (∀ i, C i)) : Prop :=\n  ∀ (I J : Finset ι), Disjoint I J → ∀ (f : (∀ i : I, C i) → ℝ), Monotone f →\n    ∀ (a b : ∀ j : J, C j), a ≤ b →\n      0 < suHu2026RectangularMass p (suHu2026RectangularProject J) a →\n      0 < suHu2026RectangularMass p (suHu2026RectangularProject J) b →\n        suHu2026RectangularCond p (suHu2026RectangularProject J) b (f ∘ suHu2026RectangularProject I) ≤\n          suHu2026RectangularCond p (suHu2026RectangularProject J) a (f ∘ suHu2026RectangularProject I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Negative association means that any two increasing real functions on disjoint blocks have nonpositive covariance.",
+      "id": "negative-association",
+      "lean_fragment": "def suHu2026RectangularNA (p : PMF (∀ i, C i)) : Prop :=\n  ∀ (I J : Finset ι), Disjoint I J → ∀ (f : (∀ i : I, C i) → ℝ)\n    (g : (∀ j : J, C j) → ℝ), Monotone f → Monotone g →\n      suHu2026RectangularCov p (f ∘ suHu2026RectangularProject I) (g ∘ suHu2026RectangularProject J) ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下界允许联合概率质量为零。",
+      "id": "zero-joint-masses",
+      "lean_fragment": "  (∀ (ι : Type*) (C : ι → Type*) [Fintype ι]\n      [∀ i, Fintype (C i)] [∀ i, Nonempty (C i)]\n      [∀ i, LinearOrder (C i)] (p : PMF (∀ i, C i)),\n      suHu2026RectangularFullNRD p → ¬ suHu2026RectangularNA p →\n        81 ≤ suHu2026RectangularMarginalProduct p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $R(p)\\ge 81$ whenever $p$ has full negative regression dependence and fails negative association.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "      suHu2026RectangularFullNRD p → ¬ suHu2026RectangularNA p →\n        81 ≤ suHu2026RectangularMarginalProduct p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a strictly positive law on $\\{0,1,2\\}^4$ that has full negative regression dependence, fails negative association, and attains $R(p)=81$. The law in Table 4.1 provides a witness.",
+      "id": "strictly-positive-attainment",
+      "lean_fragment": "    (∃ p : PMF suHu2026RectangularState,\n      (∀ x, 0 < p x) ∧ suHu2026RectangularMarginalProduct p = 81 ∧\n        suHu2026RectangularFullNRD p ∧ ¬ suHu2026RectangularNA p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87725ced16d32655ef6b7680fb0b232f935b992b",
+  "reading": {
+    "en": {
+      "contribution": "The target combines a lower bound on the actual marginal rectangle, valid for laws with zero joint masses, with attainment by the normalized table. The lower bound follows from the small-block covariance argument, and the table gives strict positivity, full negative regression dependence and a violation of negative association.",
+      "credit": "Yuting Su and Taizhong Hu raised the arbitrary-coordinate question and published the positive ternary witness in Table 4.1. Their abstract credits Eureka with discovering the paper's main results, and their acknowledgements credit Tianyang Sun for using Eureka to produce a preliminary proof. The later lower bound and the formal certificate of the published witness are recorded in Trureturing.",
+      "motivation": "The product of the marginal support sizes measures the smallest coordinate rectangle containing the support of a law. Remark 4.7 asks whether the four-coordinate construction is also smallest when the number of coordinates is unrestricted.",
+      "statement": "Let $p$ be a probability mass function on a product of an arbitrary finite family of nonempty finite chains. For each coordinate $i$, let $p_i$ be the marginal law, and write $R(p)=\\prod_i |\\operatorname{supp}(p_i)|$. Prove that $R(p)\\ge 81$ whenever $p$ has full negative regression dependence and fails negative association. Prove that there exists a strictly positive law on $\\{0,1,2\\}^4$ that has full negative regression dependence, fails negative association, and attains $R(p)=81$. The law in Table 4.1 provides a witness.",
+      "title": "Su–Hu minimum rectangular size for full negative regression counterexamples"
+    },
+    "zh": {
+      "contribution": "目标同时陈述实际边缘支持矩形的普遍下界及表中分布达到该下界。下界允许联合质量为零，由小坐标块上的协方差非正性推出。表中归一化分布严格为正，满足全负回归依赖，并由两个不相交块上的递增指标见证负关联失败。",
+      "credit": "Yuting Su 和 Taizhong Hu 提出任意坐标数的问题，并发表表 4.1 的严格正见证。论文摘要说明 Eureka 发现了主要结果，致谢说明 Tianyang Sun 使用 Eureka 生成了初步证明。后续下界及论文见证的形式证书见 Trureturing。",
+      "motivation": "边缘支持大小的乘积给出容纳联合支持的最小坐标矩形大小。Su 和 Hu 在 Remark 4.7 中提出了一个问题，即坐标数任意时，四个三态坐标上的构造是否仍达到最小矩形大小。",
+      "statement": "设 $p$ 是任意有限族非空有限链的乘积上的概率质量函数。记第 $i$ 个坐标的边缘律为 $p_i$，并令 $R(p)=\\prod_i |\\operatorname{supp}(p_i)|$。证明若 $p$ 满足全负回归依赖且违反负关联，则 $R(p)\\ge 81$。再证明 $\\{0,1,2\\}^4$ 上存在严格正的概率律，满足全负回归依赖、违反负关联，并达到 $R(p)=81$。论文表 4.1 给出了一个见证。",
+      "title": "Su–Hu 全负回归依赖反例的最小矩形大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085005-CE67-SuHuMinimumRectangularSize81",
+  "review_scope": {
+    "boundary_cases": "The empty Cartesian product is a singleton and has rectangular size one. Singleton supported coordinates contribute one, coincident conditioning tuples give equality, and conditioning comparisons require positive mass on both fibers. Covariance zero satisfies NA.",
+    "correspondence": {
+      "conclusion": "Target lines 59–63 give 81 as the lower bound. Lines 64–66 state existence of a strictly positive PMF on four ternary coordinates with marginal product 81, full NRD and failure of NA.",
+      "correspondence": "The first conjunct is the contrapositive of the fixed lower-bound theorem on marginalProduct p < 81. The second conjunct is inhabited by the fixed tablePMF whose four properties appear in table_attainment. The frozen Target definitions agree with the corresponding definitions in the two evidence files.",
+      "definitions": "Page 3, (2.1), Definitions 2.1–2.2 and the positive conditioning-probability convention justify the pointwise block order, conditional mean comparison and nonpositive covariance. PMF pushforwards implement the actual one-coordinate marginal laws.",
+      "hypotheses": "For the lower bound, arbitrary finite families of nonempty finite chains and normalized PMFs are allowed, including zero joint masses. The hypotheses are full NRD and failure of NA. Strict positivity is part of the attainment claim.",
+      "reviewer": "site-review-btlsjt91jdQuJnnWnW4rWJU_teshe73hN5WNQcyS01Q",
+      "scope": "The general lower bound concerns the product of actual one-coordinate supports. The witness's 81 positive atoms follow from its full support on the ternary product. The paper's separate question about the minimum number of positive joint atoms is left open by the reviewed statement.",
+      "source_statement": "Su–Hu arXiv:2609.23313v1, p. 12, Remark 4.7 distinguishes the unrestricted rectangular-size question from the separate positive-atom question. The English and Chinese statement and assumption fields in the administration record match the corresponding frozen README sections."
+    },
+    "dependencies": "Matched the fixed README and Target to the administrative revision, checked the Target SHA-256, and rendered all 30 inline formulas with KaTeX 0.19.1. Read the PDF and text and matched all 81 entries to the fixed Lean table. The lower-bound evidence reduces to actual supports and small blocks, including the imported three-bit result. The tabular evidence uses the finite upper-set criterion in the lower-bound file, which invokes finite ordered Strassen. The Lean evidence was inspected as source text.",
+    "domains": "Finite coordinate index types, nonempty finite linearly ordered coordinate types, finite coordinate subsets, real-valued monotone scores and normalized PMFs. For attainment the index and coordinate types are Fin 4 and Fin 3.",
+    "nonvacuity": "Table 4.1 has 81 strictly positive entries with total 99999. Direct integer calculation gives 17532 positive nontrivial full NRD slacks, minimum 3958. Its two upper events on disjoint coordinate blocks have intersection probability 15732/99999 and positive indicator covariance 1141067/9999800001.",
+    "preparer": "site-publication-87725ced16d32655ef6b7680fb0b232f935b992b",
+    "reviewer": "site-review-btlsjt91jdQuJnnWnW4rWJU_teshe73hN5WNQcyS01Q",
+    "source_sha256": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047",
+    "target_digest": "10f0bf10551be474c05d6fe38e71077ead79756ea84a64705d33934b6b201e2e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuting Su",
+      "Taizhong Hu"
+    ],
+    "locator": "arXiv:2609.23313v1, p. 12, Remark 4.7, arbitrary-coordinate rectangular-size question.",
+    "path": "README.md",
+    "prior_credit": "Su and Hu posed the arbitrary-coordinate question in Remark 4.7 and supplied the strictly positive attainment law in Table 4.1 and Propositions 4.1–4.2. The fixed TrureTuring result proves the lower bound on actual marginal supports, including laws with zero joint masses, and certifies attainment by the authors’ law.",
+    "revision": "87725ced16d32655ef6b7680fb0b232f935b992b",
+    "sha256": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047"
+  },
+  "source_digest": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047",
+  "sources": {
+    "README.md": {
+      "sha256": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\nopen Finset\n\nvariable {α β : Type*} [Fintype α]\n\n/-- Expectation under a finite probability mass function. -/\nnoncomputable def suHu2026RectangularExpect (p : PMF α) (f : α → ℝ) : ℝ :=\n  ∑ x, (p x).toReal * f x\n\n/-- Covariance under a finite probability mass function. -/\nnoncomputable def suHu2026RectangularCov (p : PMF α) (f g : α → ℝ) : ℝ :=\n  suHu2026RectangularExpect p (fun x => f x * g x) -\n    suHu2026RectangularExpect p f * suHu2026RectangularExpect p g\n\n/-- Weighted sum on a fiber of a finite projection. -/\nnoncomputable def suHu2026RectangularFiberSum (q : α → β) (b : β) (w : α → ℝ) : ℝ :=\n  ∑ x ∈ univ.filter (fun x => q x = b), w x\n\n/-- Real probability mass of a projection fiber. -/\nnoncomputable def suHu2026RectangularMass (p : PMF α) (q : α → β) (b : β) : ℝ :=\n  suHu2026RectangularFiberSum q b (fun x => (p x).toReal)\n\n/-- Conditional mean on a projection fiber of positive mass. -/\nnoncomputable def suHu2026RectangularCond (p : PMF α) (q : α → β) (b : β) (f : α → ℝ) : ℝ :=\n  suHu2026RectangularFiberSum q b (fun x => (p x).toReal * f x) / suHu2026RectangularMass p q b\n\nvariable {ι : Type*} {C : ι → Type*}\n\n/-- Projection to the coordinates in a block. -/\ndef suHu2026RectangularProject (I : Finset ι) (x : ∀ i, C i) (i : I) : C i := x i\n\nvariable [∀ i, Fintype (C i)] [Fintype ι] [∀ i, LinearOrder (C i)]\n\n/-- Full negative regression for disjoint response and conditioning blocks. -/\ndef suHu2026RectangularFullNRD (p : PMF (∀ i, C i)) : Prop :=\n  ∀ (I J : Finset ι), Disjoint I J → ∀ (f : (∀ i : I, C i) → ℝ), Monotone f →\n    ∀ (a b : ∀ j : J, C j), a ≤ b →\n      0 < suHu2026RectangularMass p (suHu2026RectangularProject J) a →\n      0 < suHu2026RectangularMass p (suHu2026RectangularProject J) b →\n        suHu2026RectangularCond p (suHu2026RectangularProject J) b (f ∘ suHu2026RectangularProject I) ≤\n          suHu2026RectangularCond p (suHu2026RectangularProject J) a (f ∘ suHu2026RectangularProject I)\n\n/-- Negative association for increasing real tests on disjoint blocks. -/\ndef suHu2026RectangularNA (p : PMF (∀ i, C i)) : Prop :=\n  ∀ (I J : Finset ι), Disjoint I J → ∀ (f : (∀ i : I, C i) → ℝ)\n    (g : (∀ j : J, C j) → ℝ), Monotone f → Monotone g →\n      suHu2026RectangularCov p (f ∘ suHu2026RectangularProject I) (g ∘ suHu2026RectangularProject J) ≤ 0\n\n/-- The product of the cardinalities of the actual one-coordinate supports. -/\nnoncomputable def suHu2026RectangularMarginalProduct (p : PMF (∀ i, C i)) : ℕ :=\n  ∏ i, Fintype.card ((p.map (fun x => x i)).support : Set (C i))\n\n/-- The four ternary coordinates in the published table. -/\nabbrev suHu2026RectangularState := Fin 4 → Fin 3\n\ndef wishpool_target_prop : Prop :=\n  (∀ (ι : Type*) (C : ι → Type*) [Fintype ι]\n      [∀ i, Fintype (C i)] [∀ i, Nonempty (C i)]\n      [∀ i, LinearOrder (C i)] (p : PMF (∀ i, C i)),\n      suHu2026RectangularFullNRD p → ¬ suHu2026RectangularNA p →\n        81 ≤ suHu2026RectangularMarginalProduct p) ∧\n    (∃ p : PMF suHu2026RectangularState,\n      (∀ x, 0 < p x) ∧ suHu2026RectangularMarginalProduct p = 81 ∧\n        suHu2026RectangularFullNRD p ∧ ¬ suHu2026RectangularNA p)\n",
+    "state": "preparing",
+    "target_digest": "10f0bf10551be474c05d6fe38e71077ead79756ea84a64705d33934b6b201e2e"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "满足 FullNRD 但违反 NA 的概率律，其实际边缘支持矩形乘积的最小值为 81。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty Cartesian product is a singleton and has rectangular size one. Singleton supported coordinates contribute one, coincident conditioning tuples give equality, and conditioning comparisons require positive mass on both fibers. Covariance zero satisfies NA.",
+        "correspondence": {
+          "conclusion": "Target lines 59–63 give 81 as the lower bound. Lines 64–66 state existence of a strictly positive PMF on four ternary coordinates with marginal product 81, full NRD and failure of NA.",
+          "correspondence": "The first conjunct is the contrapositive of the fixed lower-bound theorem on marginalProduct p < 81. The second conjunct is inhabited by the fixed tablePMF whose four properties appear in table_attainment. The frozen Target definitions agree with the corresponding definitions in the two evidence files.",
+          "definitions": "Page 3, (2.1), Definitions 2.1–2.2 and the positive conditioning-probability convention justify the pointwise block order, conditional mean comparison and nonpositive covariance. PMF pushforwards implement the actual one-coordinate marginal laws.",
+          "hypotheses": "For the lower bound, arbitrary finite families of nonempty finite chains and normalized PMFs are allowed, including zero joint masses. The hypotheses are full NRD and failure of NA. Strict positivity is part of the attainment claim.",
+          "reviewer": "site-review-btlsjt91jdQuJnnWnW4rWJU_teshe73hN5WNQcyS01Q",
+          "scope": "The general lower bound concerns the product of actual one-coordinate supports. The witness's 81 positive atoms follow from its full support on the ternary product. The paper's separate question about the minimum number of positive joint atoms is left open by the reviewed statement.",
+          "source_statement": "Su–Hu arXiv:2609.23313v1, p. 12, Remark 4.7 distinguishes the unrestricted rectangular-size question from the separate positive-atom question. The English and Chinese statement and assumption fields in the administration record match the corresponding frozen README sections."
+        },
+        "dependencies": "Matched the fixed README and Target to the administrative revision, checked the Target SHA-256, and rendered all 30 inline formulas with KaTeX 0.19.1. Read the PDF and text and matched all 81 entries to the fixed Lean table. The lower-bound evidence reduces to actual supports and small blocks, including the imported three-bit result. The tabular evidence uses the finite upper-set criterion in the lower-bound file, which invokes finite ordered Strassen. The Lean evidence was inspected as source text.",
+        "domains": "Finite coordinate index types, nonempty finite linearly ordered coordinate types, finite coordinate subsets, real-valued monotone scores and normalized PMFs. For attainment the index and coordinate types are Fin 4 and Fin 3.",
+        "evidence": {
+          "audit_sha256": "54c657d2ae7f9c26de90c331b500085e011120917b664c5fac508c6eabcc7398",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f8502158c84c30846dbcbbf26b4e0382d0dddd263910436398f4eefc1e858b3"
+        },
+        "nonvacuity": "Table 4.1 has 81 strictly positive entries with total 99999. Direct integer calculation gives 17532 positive nontrivial full NRD slacks, minimum 3958. Its two upper events on disjoint coordinate blocks have intersection probability 15732/99999 and positive indicator covariance 1141067/9999800001.",
+        "preparer": "site-publication-87725ced16d32655ef6b7680fb0b232f935b992b",
+        "reviewer": "site-review-btlsjt91jdQuJnnWnW4rWJU_teshe73hN5WNQcyS01Q",
+        "source_sha256": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047",
+        "target_digest": "10f0bf10551be474c05d6fe38e71077ead79756ea84a64705d33934b6b201e2e"
+      },
       "source": {
         "authors": [
           "Yuting Su",
@@ -35,7 +59,7 @@
         "revision": "87725ced16d32655ef6b7680fb0b232f935b992b",
         "sha256": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10f0bf10551be474c05d6fe38e71077ead79756ea84a64705d33934b6b201e2e"
     }
   }

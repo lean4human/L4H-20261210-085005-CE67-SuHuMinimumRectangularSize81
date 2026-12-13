@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty index type has one joint tuple, so every score is constant. One-element coordinate chains are also allowed and contribute a factor of one.",
+      "clause": "finite-chain-domain",
+      "conclusion": "The same threshold governs all such domains and all their counterexamples, including domains with arbitrarily many constant coordinates.",
+      "definitions": "The dependent function type assigns each index a value in its own chain. Fintype and LinearOrder on each coordinate give precisely a finite chain, and block products inherit the pointwise order.",
+      "dependencies": "The joint law and the block domains use the finite dependent product from Mathlib. The bound applies to its marginal support cardinalities after reducing to supported coordinates.",
+      "hypotheses": "Every coordinate chain is explicitly nonempty and each joint law is a normalized PMF. Neither a common alphabet nor any specified number of coordinates enters these hypotheses.",
+      "nonvacuity": "A finite product of nonempty chains admits point masses. The positive Table 4.1 law on four ternary chains additionally realizes both dependence hypotheses together.",
+      "quantifiers": "The theorem ranges over every finite coordinate type, a dependent family of coordinate types, and every PMF on the resulting Cartesian product.",
+      "scope_and_credit": "The first sentence of the Chinese statement has the same finite-product domain. The arbitrary-coordinate scope comes from the question in Su and Hu, p. 12, Remark 4.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant coordinate contributes one. A law supported on the two atoms (0,0) and (1,1) has marginal rectangle size four and joint support cardinality two.",
+      "clause": "actual-marginal-support",
+      "conclusion": "The product is the cardinality of the Cartesian product of attainable marginal states. Every positive joint atom lies inside this rectangle.",
+      "definitions": "The pushforward at coordinate i assigns a state the sum of masses of all atoms with that coordinate value. The support subtype counts exactly the states of positive marginal mass.",
+      "dependencies": "The definition uses PMF.map on coordinate evaluation, Fintype.card on the support subtype, and the natural-number product indexed by all coordinates.",
+      "hypotheses": "The law is a PMF, so marginal sums are nonnegative, total one, and each individual marginal support has at least one element.",
+      "nonvacuity": "Every marginal of the normalized Table 4.1 law contains all three states, so the cardinality product computes to 81 on the stated witness.",
+      "quantifiers": "The finite product uses every coordinate index. For each index, the pushforward of the same joint law under evaluation at that index is used.",
+      "scope_and_credit": "The Chinese formula is identical. Taking the product of actual marginal supports makes the arbitrary-coordinate rectangular-size question in Remark 4.7 precise and leaves its separate positive-atom question outside the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal conditioning tuples give equality. An empty conditioning block has one tuple, an empty response block has constant scores, and zero-mass fibers are excluded by the two positivity guards.",
+      "clause": "full-negative-regression",
+      "conclusion": "The expected score at b is at most that at a. Testing all increasing real functions expresses the stochastic order of equation (2.1) and Definition 2.2(1).",
+      "definitions": "Projection restricts a tuple to a block. A conditional mean sums the product of the atom mass and the score on a projection fiber, then divides by that fiber's mass.",
+      "dependencies": "Target lines 17–32 define weighted fiber sums, mass, conditional mean and projection. For the table, upper-set comparisons imply the real-score inequality by the finite stochastic order criterion.",
+      "hypotheses": "The indices of the blocks are disjoint, the score is monotone in the coordinatewise order, the conditioning tuples satisfy a ≤ b, and both fibers have positive probability.",
+      "nonvacuity": "Full NRD requires genuine comparisons between distinct conditioning values. The strictly positive table has all such fibers, and its smallest nontrivial integer slack is 3958.",
+      "quantifiers": "For every ordered pair of disjoint index blocks, every monotone real function of the response block, and every comparable pair of conditioning tuples, the inequality is required.",
+      "scope_and_credit": "The Chinese assumptions preserve disjointness, weak monotonicity and the direction of the comparison. The source is Su and Hu, p. 3, equation (2.1), the positive-probability convention and Definition 2.2(1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one block is empty or its test is constant on the support, the covariance is zero. The inequality permits equality, and a test yielding zero cannot refute it.",
+      "clause": "negative-association",
+      "conclusion": "Negative association demands covariance at most zero in every test. A single positive covariance of increasing indicators on separate blocks yields the negation required by the target.",
+      "definitions": "The covariance is the expectation of the product minus the product of expectations. Each score is pulled back to the joint domain through its own block projection.",
+      "dependencies": "The covariance definition in Target lines 8–15 is evaluated by finite sums. The table calculations and the block witness are reproduced by table-attainment.lean lines 56–133.",
+      "hypotheses": "Disjointness is on coordinate indices and both functions must be monotone. Finiteness makes every real-valued score integrable under the PMF.",
+      "nonvacuity": "Proposition 4.2 gives increasing indicators on blocks {1,2} and {3,4}. The joint event has probability 15732/99999 and its indicator covariance is 1141067/9999800001.",
+      "quantifiers": "The property tests every pair of disjoint blocks and every pair of real scores monotone on their respective block domains.",
+      "scope_and_credit": "The Chinese assumptions impose the same nonpositive covariance. Definition 2.1 and (2.2) on p. 3 specify the property. Proposition 4.2 on p. 9 supplies the particular violation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removing states of zero marginal mass may shrink the rectangle. A zero joint mass inside that rectangle is retained as zero, and an individual fiber of zero mass never enters a conditional comparison.",
+      "clause": "zero-joint-masses",
+      "conclusion": "A sparse law satisfying full NRD and violating NA still has an actual marginal rectangle of size at least 81.",
+      "definitions": "Joint mass refers to p evaluated at a full tuple. A conditioning fiber has mass equal to the sum of the joint masses in that fiber and can be positive even if some of its atoms have zero mass.",
+      "dependencies": "The support_nrd transfer in lower-bound.lean extends increasing scores to the declared chains. Its support_na transfer restricts ambient scores and preserves their weighted covariance because zero atoms contribute zero.",
+      "hypotheses": "There is no joint-atom positivity premise in the lower-bound conjunct. The two positive fiber premises inside FullNRD retain their conditional-comparison meaning.",
+      "nonvacuity": "There are sparse laws with both dependence hypotheses. Adjoining a deterministic coordinate to the table while declaring its ambient chain binary creates zero atoms and preserves the two properties and the rectangle size.",
+      "quantifiers": "The lower-bound conjunct quantifies over all normalized PMFs on the given product, so it includes every pattern of zero atoms permitted by normalization.",
+      "scope_and_credit": "The English assumptions explicitly allow the same zero joint masses. The lower-bound proof in the fixed Trureturing file handles this case using Su and Hu's positive-probability convention on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product may equal 81. If a smaller product occurs, then two disjoint blocks cannot both have size at least nine. A constant block gives zero covariance and is handled within the smaller sizes.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The fixed declaration shows that full NRD and marginalProduct p < 81 imply NA. Assuming failure of NA excludes this strict inequality and gives the required weak lower bound.",
+      "definitions": "The conclusion is the natural-number inequality 81 ≤ marginalProduct p. The expression ¬ NA p negates the universal nonpositive covariance condition.",
+      "dependencies": "The proof at lower-bound.lean lines 803–936 reduces to blocks of size at most eight. Ignoring constant coordinates, the cases are a chain, a binary-by-chain block, or a three-bit cube. The cube case uses antitone conditional means on positive subfibers.",
+      "hypotheses": "Only full NRD and failure of NA are imposed on the arbitrary law. The reduced rectangle may include joint tuples of zero mass.",
+      "nonvacuity": "The positive Table 4.1 law is full NRD and fails NA at size 81, so the antecedents occur jointly and the universal inequality is sharp.",
+      "quantifiers": "Every finite coordinate family and PMF from the enclosing quantifier is subjected to the implication, with full NRD and failure of NA as antecedents.",
+      "scope_and_credit": "The Chinese statement gives the same universal inequality. Remark 4.7 raises this arbitrary-coordinate question. The later lower bound is the fixed Trureturing declaration at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, lines 927–936.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the witness, every conditioning fiber is positive. Equal conditioning values, empty blocks, and empty or full upper sets add only equalities to the full NRD tests.",
+      "clause": "strictly-positive-attainment",
+      "conclusion": "All 81 entries are positive and sum to 99999. Each coordinate has support of size three. The 17532 nontrivial integer comparisons certify full NRD, and the positive indicator covariance certifies failure of NA.",
+      "definitions": "The abbreviation on Target line 56 is Fin 4 → Fin 3 with the usual finite-chain orders. The published PMF divides each table entry by 99999 in lexicographic pair order.",
+      "dependencies": "Table 4.1 and (4.1) on p. 8 supply the weights. Proposition 4.1 on p. 9 uses (2.6) and the upper-set criterion, and Proposition 4.2 supplies (4.4). table-attainment.lean lines 516–527 collect the four properties of that same witness.",
+      "hypotheses": "No further premise restricts the existential claim. The witness evidence supplies the normalized positive weights, the stochastic-order inequalities and the two monotone tests.",
+      "nonvacuity": "For A={X₁≥1,X₂≥1} and B={X₃≥1,X₄≥1}, both event weights are 39649 and the intersection weight is 15732. Hence the positive joint probability is 15732/99999, and the positive covariance is 1141067/9999800001.",
+      "quantifiers": "A single PMF exists on the four-coordinate ternary space. Its strict positivity is required for every joint state of that space, and all three other conjuncts apply to this same law.",
+      "scope_and_credit": "The Chinese statement includes the same unrestricted existential claim and names the same witness. Su and Hu published the law and its properties in Section 4.1. Trureturing later recorded the formal certificate of the witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f8502158c84c30846dbcbbf26b4e0382d0dddd263910436398f4eefc1e858b3",
+  "repository": "lean4human/L4H-20261210-085005-CE67-SuHuMinimumRectangularSize81",
+  "reviewer_operation": "site-review-btlsjt91jdQuJnnWnW4rWJU_teshe73hN5WNQcyS01Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "PDF p. 12 and orig.txt lines 559–563 identify Remark 4.7 and the exact unrestricted rectangular-size question. The arXiv v1 stamp on p. 1 gives 20 September 2026, the date in the open-as-of reference. Page 3, equations (2.1)–(2.3), Definitions 2.1–2.2 and the preceding positive-probability convention are definitional background. The original written proof on pp. 8–9 covers the attainment clause through Table 4.1, (4.1), Propositions 4.1–4.2 and (4.4). Proposition 4.2's blocks are {1,2} and {3,4}. The events can occur together and summing the corresponding 16 table entries yields 15732, as (4.4) and the fixed certificate confirm. The proofs of the three-coordinate and strictly positive four-coordinate binary cases in Propositions 4.4 and 4.6 provide context for Remark 4.7. The later, fixed prior-solution references locate the arbitrary-coordinate lower bound in lower-bound.lean lines 927–936 and the formal certificate of the authors' attainment law in table-attainment.lean lines 516–527, both at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The cited statement and assumption strings agree between the frozen README and the same-revision administration detail for both languages. Each mathematical requirement of the two-language statement has a matching Target clause. The claims in this review concern source correspondence and the independently recomputed table arithmetic.",
+  "source_digest": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047",
+  "target_id": "proposition"
+}
