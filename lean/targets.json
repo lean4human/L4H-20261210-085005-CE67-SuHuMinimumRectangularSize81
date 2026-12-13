@@ -32,8 +32,8 @@
         "locator": "arXiv:2609.23313v1, p. 12, Remark 4.7, arbitrary-coordinate rectangular-size question.",
         "path": "README.md",
         "prior_credit": "Su and Hu posed the arbitrary-coordinate question in Remark 4.7 and supplied the strictly positive attainment law in Table 4.1 and Propositions 4.1–4.2. The fixed TrureTuring result proves the lower bound on actual marginal supports, including laws with zero joint masses, and certifies attainment by the authors’ law.",
-        "revision": "6eb482426ecbd2ef009e92b1668d9d8d0fffa498",
-        "sha256": "b2d97f05fcbe3bc2259f9f22cf54b3c82cbf166a11c1b7d801324d76c031fc3a"
+        "revision": "87725ced16d32655ef6b7680fb0b232f935b992b",
+        "sha256": "093d5adc788765b77f749dd3aaea13dbbd207af244cb970c3cf6f721e56bf047"
       },
       "state": "preparing",
       "target_digest": "10f0bf10551be474c05d6fe38e71077ead79756ea84a64705d33934b6b201e2e"
